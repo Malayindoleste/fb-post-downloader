@@ -1,2 +1,88 @@
 # fb-post-downloader
-This is a Github Repository containing the source code of the Node.js tool fb-post-downloader
+A Node.js tool (CommonJS) that allows you to download images from posts on the Facebook platform. This tool uses scrapping method, so if Facebook changes the website structure, fb-post-downloader may not work.
+
+## Installation
+You can install fb-post-downloader by typing the following command:
+```Bash
+npm install fb-post-downloader
+```
+**fb-post-downloader** supports the following Facebook url formats:
+- https://www.facebook.com/share/1234567890
+- https://www.facebook.com/1234567890/posts/1234567890/?mibextid=12345678
+
+## How to use
+You need to import the **fb-post-downloader** module first
+```Js
+const { dl } = require("fb-post-downloader");
+```
+After importing, you can immediately use several available functions to download images from Facebook posts. `require("fb-post-downloader")` will return a function that will get the downloader to download the image. Here's how to use it:
+```Js
+// Get the downloader
+const downloader = dl.getDownloader();
+```
+`dl.getDownloader()` will return the following object:
+```Js
+{
+  imagedl: async function(url) {},
+  metadatadl: async function (url) {},
+  bothdl: async function(url) {}
+}
+```
+- downloader.imagedl(url): This is a function that functions to get the download URL to download images from Facebook posts, you can open it in a browser or download it directly using http/https
+- downloader.metadataurl(url): This function is used to retrieve post metadata. Currently, it can only retrieve two types of metadata
+- downloader.bothdl(url): This function is used to get the download URL and metadata at the same time
+
+### Here's how to use each of these functions
+**downloader.imagedl(url)**:
+```Js
+(async () => {
+  const result = await downloader.imagedl("https://www.facebook.com/share/1234567890");
+  console.log(result);
+})();
+```
+**Output:**
+Posts with 1 image:
+```Js
+{
+  downloadUrl: "https://..."
+}
+```
+Posts with multiple images:
+```Js
+{
+  downloadUrl: [ "https://...", "https://...", "https://..." ]
+}
+```
+
+**downloader.metadatadl(url)**:
+```Js
+(async () => {
+  const result = await downloader.metadatadl(url);
+  console.log(result);
+})();
+```
+**Output:**
+```Js
+{
+  user: Username,
+  caption: My post caption
+}
+```
+- result.user: Contains the name of the user who posted the post
+- result.caption: Contains post caption
+
+**downloader.bothdl(url)**:
+```Js
+(async () => {
+  const result = await downloader.bothdl("https://www.facebook.com/share/1234567890");
+  console.log(result);
+})();
+```
+**Output:**
+```Js
+{
+  downloadUrl: "https://..." || [ "https://...", "https://...", "https://..." ],
+  user: Username,
+  caption: My post caption
+}
+```
