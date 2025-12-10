@@ -29,7 +29,7 @@ const downloader = dl.getDownloader();
 }
 ```
 - downloader.imagedl(url): This is a function that functions to get the download URL to download images from Facebook posts, you can open it in a browser or download it directly using http/https
-- downloader.metadataurl(url): This function is used to retrieve post metadata. Currently, it can only retrieve two types of metadata
+- downloader.metadatadl(url): This function is used to retrieve post metadata. Currently, it can only retrieve two types of metadata
 - downloader.bothdl(url): This function is used to get the download URL and metadata at the same time
 
 ### Here's how to use each of these functions
