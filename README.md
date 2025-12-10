@@ -41,13 +41,13 @@ const downloader = dl.getDownloader();
 })();
 ```
 **Output:**
-Posts with 1 image:
+- Posts with 1 image:
 ```Js
 {
   downloadUrl: "https://..."
 }
 ```
-Posts with multiple images:
+- Posts with multiple images:
 ```Js
 {
   downloadUrl: [ "https://...", "https://...", "https://..." ]
@@ -64,8 +64,8 @@ Posts with multiple images:
 **Output:**
 ```Js
 {
-  user: Username,
-  caption: My post caption
+  user: "Username",
+  caption: "My post caption"
 }
 ```
 - result.user: Contains the name of the user who posted the post
@@ -82,7 +82,7 @@ Posts with multiple images:
 ```Js
 {
   downloadUrl: "https://..." || [ "https://...", "https://...", "https://..." ],
-  user: Username,
-  caption: My post caption
+  user: "Username",
+  caption: "My post caption"
 }
 ```
