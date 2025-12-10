@@ -100,3 +100,24 @@ const dl = require("fb-post-downloader");
   console.log(metadataResult);
 })();
 ```
+
+# Additional properties
+```Js
+dl.version();
+```
+To print a log showing the version of fb-post-downloader currently in use/installed
+
+```Js
+dl.getVersion();
+```
+To get the version of fb-post-downloader that is currently being used/installed
+
+# Notes
+#### Output function: `downloader.metadatadl(url)` or `downloader.bothdl(url)`
+If the username or post caption fails to be retrieved, the output will be something like this:
+```Js
+{
+  user: "Anonymous",
+  caption: "Caption is not available"
+}
+```
