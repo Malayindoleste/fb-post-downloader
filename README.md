@@ -13,9 +13,9 @@ npm install fb-post-downloader
 ## How to use
 You need to import the **fb-post-downloader** module first
 ```Js
-const { dl } = require("fb-post-downloader");
+const dl = require("fb-post-downloader");
 ```
-After importing, you can immediately use several available functions to download images from Facebook posts. `require("fb-post-downloader")` will return a function that will get the downloader to download the image. Here's how to use it:
+After importing, you can immediately use several available functions to download images from Facebook posts. Here's how to use it:
 ```Js
 // Get the downloader
 const downloader = dl.getDownloader();
@@ -85,4 +85,18 @@ const downloader = dl.getDownloader();
   user: "Username",
   caption: "My post caption"
 }
+```
+
+# Final code example
+```Js
+const dl = require("fb-post-downloader");
+
+(async () => {
+  const downloader = dl.getDownloader();
+
+  const downloadUrlResult = await downloader.imagedl("https://www.facebook.com/share/1234567890/");
+  const metadataResult = await downloader.metadatadl("https://www.facebook.com/share/1234567890/");
+  console.log(downloadUrlResult);
+  console.log(metadataResult);
+})();
 ```
